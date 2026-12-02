@@ -15,7 +15,7 @@ local function fill(seed_pos)
 	local seed_id = world.getBlockState(seed_pos).id
 
 	-- Grab the block at the position. Check if the block id matches the seed, and that it's within 10 blocks from the seed.
-	-- A PREDICATE WITHOUT CLEAR BOUNDARIES WILL CREATE AN ENDLESS LOOP
+	-- A PREDICATE WITHOUT STRICT BOUNDARIES WILL CREATE AN ENDLESS LOOP
 	local function predicate(pos)
 		local block = world.getBlockState(pos)
 		return block.id == seed_id and (pos - seed_pos):length() < 10
@@ -35,10 +35,10 @@ end)
 
 ## Predicate
 
-The predicate function is given a position as a vector of N-length. This should be used to index your grid and return `true` whenever a cell should be filled in. The predicate should also have clear boundaries to avoid endless loops, returning `false` whever appropriate.
+The predicate function is given a position as a vector of N-length. This should be used to index your grid and return `true` whenever a cell should be filled in. The predicate should also have strict boundaries to avoid endless loops, returning `false` whever appropriate.
 
 > [!CAUTION]
-> Your predicate should have clear boundaries to avoid endless loops!
+> Your predicate should have strict boundaries to avoid endless loops!
 
 In a typical floodfill of blocks, you'd see blocks with a similar ID get filled. Here's an example of that as a predicate:
 
