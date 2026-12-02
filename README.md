@@ -6,7 +6,7 @@ Use of this iterator is broken down into two steps:
 - [Predicate](#predicate)
 - [Loop](#loop)
 
-If all you're here for is a working snippet then here you go:
+If all you're here for is a working snippet then here you go. Right click any block to fill with particles:
 
 ```lua
 local floodfill = require("floodfill")
