@@ -3,8 +3,8 @@
 Unlike your typical library which adds functions, this one adds a function similar to `pairs` or `ipairs`.
 
 Use of this iterator is broken down into two steps:
-- Predicate
-- Loop
+- [Predicate](#predicate)
+- [Loop](#loop)
 
 If all you're here for is a working snippet then here you go:
 
