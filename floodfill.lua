@@ -42,12 +42,12 @@ end
 ---@return fun(): (pos: v, dist: integer)
 local function floodfill(start_pos, predicate)
 	-- Validate seed against predicate
-	if not predicate(start_pos, 0) then
+	if not predicate(start_pos, 1) then
 		return function() end
 	end
 
 	---@type table<string, true>, [Vector, integer][]
-	local done, next = { [tostring(start_pos)] = true }, { { start_pos, 0 } }
+	local done, next = { [tostring(start_pos)] = true }, { { start_pos, 1 } }
 	local next_read, next_write = 1, 2
 	local dirs, size = build_dirs(start_pos)
 
