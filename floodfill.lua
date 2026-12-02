@@ -3,7 +3,7 @@ ____  ___ __   __
 | __|/ _ \\ \ / /
 | _|| (_) |> w <
 |_|  \___//_/ \_\
-FOX's Floodfill v1.0
+FOX's Floodfill v1.1
 
 Github: https://github.com/FOXFigura/Floodfill
 ]]
@@ -38,33 +38,33 @@ end
 ---traverses an N-dimensional grid of cells, returning neighboring cells following the predicate.
 ---@generic v: Vector
 ---@param start_pos v
----@param predicate fun(pos: v): boolean?
+---@param predicate fun(pos: v, dist: integer): boolean?
 ---@return fun(): v
 local function floodfill(start_pos, predicate)
 	-- Validate seed against predicate
-	if not predicate(start_pos) then
+	if not predicate(start_pos, 0) then
 		return function() end
 	end
 
-	---@type table<string, true>, Vector[]
-	local done, next = { [tostring(start_pos)] = true }, { start_pos }
+	---@type table<string, true>, [Vector, integer][]
+	local done, next = { [tostring(start_pos)] = true }, { { start_pos, 0 } }
 	local next_read, next_write = 1, 2
 	local dirs, size = build_dirs(start_pos)
 
 	return function()
-		-- Grab next cell
-		local pos = next[next_read]
-		next_read = next_read + 1
+		if not next[next_read] then return end
 
-		if not pos then return end
+		-- Grab next cell
+		local pos, dist = next[next_read][1], next[next_read][2]
+		next_read = next_read + 1
 
 		-- Queue neighbors
 		for i = 1, size do
 			local _pos = pos + dirs[i]
 			local key = tostring(_pos)
 
-			if not done[key] and predicate(_pos) == true then
-				next[next_write] = _pos
+			if not done[key] and predicate(_pos, dist) == true then
+				next[next_write] = { _pos, dist + 1 }
 				next_write = next_write + 1
 
 				done[key] = true
