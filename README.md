@@ -76,13 +76,15 @@ end
 
 ## Advanced
 
-The floodfill can be built and then stepped one cell at a time by calling its stepper function. Each floodfill step function holds onto its own queue and predicate function.
+The floodfill can be built and then stepped one cell at a time by calling its stepper function.
+
+This is an intrinsic feature of iterators in Lua, and can be read more into here: https://www.lua.org/pil/7.1.html
 
 ```lua
 local step_iterator = floodfill(seed_pos, predicate)
 ```
 
-Wach call of the step function will return the next position being filled. This can be used, for example, in a tick or render event to run the floodfill asynchrounously.
+Each floodfill step function holds onto its own queue and predicate function. When it is called, the function will return the next position being filled. This can be used, for example, in a tick or render event to run the floodfill asynchrounously.
 
 ```lua
 function events.tick()
