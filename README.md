@@ -6,7 +6,7 @@ Use of this iterator is broken down into two steps:
 - [Predicate](#predicate)
 - [Loop](#loop)
 
-If all you're here for is a working snippet then here you go. Right click any block to fill with particles:
+This guide does not go into depth on how you would write a complete and working script. You could use this code snippet as an example of how you might use this in the real world.
 
 ```lua
 local floodfill = require("floodfill")
@@ -68,6 +68,24 @@ This example used for filling blocks creates a particle at each position:
 
 ```lua
 local seed_pos = vec(0, 0, 0)
+
+for pos in floodfill(seed_pos, predicate) do
+	particles:newParticle("minecraft:end_rod", pos + 0.5)
+end
+```
+
+Your finished code after following this guide should look a little something like this:
+
+```lua
+local floodfill = require("floodfill")
+
+local seed_id = "minecraft:stone"
+local seed_pos = vec(0, 0, 0)
+
+local function predicate(pos)
+	local block = world.getBlockState(pos)
+	return block.id == seed_id and (pos - seed_pos):length() < 10
+end
 
 for pos in floodfill(seed_pos, predicate) do
 	particles:newParticle("minecraft:end_rod", pos + 0.5)
