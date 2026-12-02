@@ -54,7 +54,7 @@ local function predicate(pos)
 end
 ```
 
-### Breakdown:
+**Breakdown:**
 
 - `block.id == seed_id` matches the block's ID at this position with the seeded ID
 
