@@ -39,7 +39,7 @@ end
 ---@generic v: Vector
 ---@param start_pos v
 ---@param predicate fun(pos: v, dist: integer): boolean?
----@return fun(): v
+---@return fun(): (pos: v, dist: integer)
 local function floodfill(start_pos, predicate)
 	-- Validate seed against predicate
 	if not predicate(start_pos, 0) then
@@ -71,7 +71,7 @@ local function floodfill(start_pos, predicate)
 			end
 		end
 
-		return pos
+		return pos, dist
 	end
 end
 
