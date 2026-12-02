@@ -62,7 +62,7 @@ end
 
 ## Loop
 
-This is where you'd actually define what you want to do while filling in the grid. For each cell that gets successfully filled by the predicate, you are given that cell's position.
+This is where you'd actually define what you want to do while filling in the grid. This is very similar to when you use `pairs` or `ipairs`. For each cell that gets successfully filled by the predicate, you are given that cell's position.
 
 This example used for filling blocks creates a particle at each position:
 
