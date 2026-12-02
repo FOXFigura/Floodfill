@@ -1,3 +1,13 @@
+--[[
+____  ___ __   __
+| __|/ _ \\ \ / /
+| _|| (_) |> w <
+|_|  \___//_/ \_\
+FOX's Floodfill v1.0
+
+Github: https://github.com/FOXFigura/Floodfill
+]]
+
 ---Builds and returns a table of direction vectors at each axis
 ---@generic v: Vector
 ---@param vec v
