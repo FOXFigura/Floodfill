@@ -2,7 +2,7 @@
 
 This script allows you to floodfill any grid of data using any vector length. It functions as an iterator, like `pairs` and `ipairs`,  and uses a predicate to read from the grid and determine which cells to fill.
 
-To download it, just open `floodfill.lua` above and find the download button on the file's toolbar! Drag and drop the script into your avatar after downloading.
+To download it, just open [floodfill.lua](https://github.com/FOXFigura/Floodfill/blob/main/floodfill.lua) above and find the download button on the file's toolbar! Drag and drop the script into your avatar after downloading.
 
 # Guide
 
