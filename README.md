@@ -73,3 +73,20 @@ for pos in floodfill(seed_pos, predicate) do
 	particles:newParticle("minecraft:end_rod", pos + 0.5)
 end
 ```
+
+## Advanced
+
+The floodfill can be built and then stepped one cell at a time by calling its stepper function. Each floodfill step function holds onto its own queue and predicate function.
+
+```lua
+local step_iterator = floodfill(seed_pos, predicate)
+```
+
+Wach call of the step function will return the next position being filled. This can be used, for example, in a tick or render event to run the floodfill asynchrounously.
+
+```lua
+function events.tick()
+	local pos = step_iterator()
+	particles:newParticle("minecraft:end_rod", pos + 0.5)
+end
+```
